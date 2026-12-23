@@ -16,13 +16,13 @@ if not defined PHP_EXE (
   exit /b 1
 )
 
-echo Starting UENR Library at http://127.0.0.1:8000/frontend/index.html
+echo Starting UENR Library at http://127.0.0.1:8000/
 start "UENR Library Server" "%PHP_EXE%" -S 127.0.0.1:8000 -t "%PROJECT_ROOT%"
 
 set "HTTP_CODE="
 set "ATTEMPTS=0"
 :wait_server
-for /f "delims=" %%C in ('curl.exe -s -o NUL -w "%%{http_code}" http://127.0.0.1:8000/frontend/index.html 2^>NUL') do set "HTTP_CODE=%%C"
+for /f "delims=" %%C in ('curl.exe -s -o NUL -w "%%{http_code}" http://127.0.0.1:8000/ 2^>NUL') do set "HTTP_CODE=%%C"
 if "%HTTP_CODE%"=="200" goto server_ready
 set /a ATTEMPTS+=1
 if %ATTEMPTS% GEQ 20 goto server_failed
@@ -31,7 +31,7 @@ goto wait_server
 
 :server_ready
 echo Server is ready.
-start "" "http://127.0.0.1:8000/frontend/index.html"
+start "" "http://127.0.0.1:8000/"
 exit /b 0
 
 :server_failed
