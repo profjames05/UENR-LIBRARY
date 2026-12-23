@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         || strlen($_POST['password'] ?? '') < 8) exit('Wrong key, email or password too short.');
     query("INSERT INTO users(full_name,email,password,role) VALUES('Administrator',?,?,'admin')",
         [strtolower($_POST['email']), password_hash(trim($_POST['password']), PASSWORD_DEFAULT)]);
-    exit('Admin created. Now delete backend/setup.php.');
+    exit('Admin created. Now delete setup.php.');
 }
 ?>
 <form method="post">

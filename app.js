@@ -40,13 +40,13 @@ function redirectFromFileMode() {
   if (window.location.protocol !== 'file:') return;
   fileModeRedirectPending = true;
   const fileName = window.location.pathname.split(/[\\/]/).pop() || 'index.html';
-  const serverUrl = `http://127.0.0.1:8000/frontend/${fileName}${window.location.search}`;
+  const serverUrl = `http://127.0.0.1:8000/${fileName}${window.location.search}`;
 
   fetch(serverUrl, { mode: 'no-cors', cache: 'no-store' })
     .then(() => window.location.replace(serverUrl))
     .catch(() => {
       fileModeRedirectPending = false;
-      show('A local PHP server is required. Double-click start-server.bat, then open http://127.0.0.1:8000/frontend/index.html.', 'error');
+      show('A local PHP server is required. Double-click start-server.bat, then open http://127.0.0.1:8000/.', 'error');
     });
 }
 
@@ -62,7 +62,7 @@ function showAdmin(text, tone = 'normal') {
 async function api(url, data, targetId = 'message') {
   if (window.location.protocol === 'file:') {
     if (!fileModeRedirectPending) {
-      show('A local PHP server is required. Double-click start-server.bat, then open http://127.0.0.1:8000/frontend/index.html.', 'error', targetId);
+      show('A local PHP server is required. Double-click start-server.bat, then open http://127.0.0.1:8000/.', 'error', targetId);
     }
     return null;
   }
@@ -74,7 +74,7 @@ async function api(url, data, targetId = 'message') {
   } : {};
 
   try {
-    const response = await fetch('../backend/' + url, options);
+    const response = await fetch('./' + url, options);
     const result = await response.json();
     if (!response.ok) {
       show(result.error || 'The request could not be completed.', 'error', targetId);
@@ -82,7 +82,7 @@ async function api(url, data, targetId = 'message') {
     }
     return result;
   } catch {
-    show('Cannot reach the library service. Open the site through localhost and confirm MySQL is running.', 'error', targetId);
+    show('Cannot reach the library service. GitHub Pages cannot run PHP; use a PHP and MySQL host for the full library.', 'error', targetId);
     return null;
   }
 }
