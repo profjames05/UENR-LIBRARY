@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073b2a">
+  <title>Librarian dashboard | UENR Library</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('uenr-theme');
+      const theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-bs-theme', theme);
+    } catch {}
+  </script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="librarian-dashboard">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">U</span><span><strong>UENR Library</strong><small>Library operations</small></span></a>
+    <nav aria-label="Dashboard navigation"><a class="active" href="librarian-dashboard.html">Dashboard</a><button class="nav-button" id="logout" type="button">Log out</button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true">☾</span><span class="theme-label">Dark</span></button></nav>
+  </header>
+
+  <main class="dashboard">
+    <section class="dashboard-heading">
+      <div><span class="eyebrow">Library operations</span><h1>Librarian dashboard</h1><p>Add catalogue items, review requests and manage borrowing records.</p></div>
+      <div class="dashboard-badge"><span class="status-dot"></span>Staff workspace</div>
+    </section>
+    <p id="message" class="status" role="status" aria-live="polite"></p>
+
+    <section class="panel add-book-panel" aria-labelledby="add-title">
+      <div class="panel-heading"><div><span class="eyebrow">Catalogue management</span><h2 id="add-title">Add a book</h2></div></div>
+      <form id="bookForm" class="book-form">
+        <label>Book code<input name="book_code" autocomplete="off" placeholder="Scan or enter code" required></label>
+        <label>Title<input name="title" autocomplete="off" placeholder="Book title" required></label>
+        <label>Author<input name="author" autocomplete="off" placeholder="Author name" required></label>
+        <label>Copies<input name="available" type="number" min="0" value="1" required></label>
+        <button class="primary-button" type="submit">Add book <span aria-hidden="true">＋</span></button>
+      </form>
+    </section>
+
+    <section class="panel admin-panel" id="adminPanel" aria-labelledby="admin-title" hidden>
+      <div class="panel-heading"><div><span class="eyebrow">Authorized administrator</span><h2 id="admin-title">Add another administrator</h2></div></div>
+      <p class="panel-copy">Administrators can create another admin. Use a strong password.</p>
+      <form id="adminForm" class="admin-form">
+        <label>Full name<input name="full_name" autocomplete="name" placeholder="Administrator full name" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="new-admin@example.com" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="primary-button" type="submit">Add administrator <span aria-hidden="true">＋</span></button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="books-title">
+      <div class="panel-heading"><div><span class="eyebrow">Collection</span><h2 id="books-title">Books</h2></div><span class="result-count" id="resultCount">Loading…</span></div>
+      <div class="compact-search"><label class="sr-only" for="search">Search the catalogue</label><input id="search" type="search" autocomplete="off" placeholder="Search by title, author or code"></div>
+      <div class="table-card"><div class="scroll"><table id="books" aria-label="Library books"></table></div></div>
+    </section>
+
+    <section class="panel" aria-labelledby="loans-title">
+      <div class="panel-heading"><div><span class="eyebrow">Circulation</span><h2 id="loans-title">Borrowing records</h2></div></div>
+      <div class="table-card"><div class="scroll"><table id="loans" aria-label="Borrowing records"></table></div></div>
+    </section>
+  </main>
+  <footer><span>University of Energy and Natural Resources Library</span><span>Supporting teaching, research and innovation</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

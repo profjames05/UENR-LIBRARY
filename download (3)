@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "\.(md|sql|bat|yml)$|^\.">
+  Require all denied
+</FilesMatch>
